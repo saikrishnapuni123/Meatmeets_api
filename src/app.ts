@@ -1,0 +1,17 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import routes from './routes';
+import { apiLimiter } from './middleware/rateLimiter';
+import { requestLogger } from './middleware/requestLogger';
+import { errorHandler } from './middleware/errorHandler';
+const app = express();
+app.use(helmet());
+app.use(cors());
+app.use(express.json());
+app.use(requestLogger);
+app.use(apiLimiter);
+app.get('/', (_, res) => res.json({ success: true, message: 'MeatMeets API running' }));
+app.use('/api', routes);
+app.use(errorHandler);
+export default app;

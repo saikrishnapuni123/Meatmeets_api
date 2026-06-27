@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { authController } from './auth.controller';
+import { authenticate } from '../../middleware/authenticate';
+import { otpLimiter } from '../../middleware/rateLimiter';
+const router = Router();
+router.post('/send-otp', otpLimiter, authController.sendOtp);
+router.post('/verify-otp', authController.verifyOtp);
+router.post('/google', authController.google);
+router.post('/refresh', authController.refresh);
+router.post('/logout', authenticate, authController.logout);
+export default router;

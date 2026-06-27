@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { authenticate } from '../../middleware/authenticate';
+import { cartController } from './cart.controller';
+const router = Router();
+router.use(authenticate);
+router.get('/', cartController.get);
+router.post('/items', cartController.add);
+router.patch('/items/:sku', cartController.update);
+router.delete('/items/:sku', cartController.remove);
+router.delete('/', cartController.clear);
+router.post('/apply-coupon', cartController.applyCoupon);
+router.delete('/remove-coupon', cartController.removeCoupon);
+export default router;

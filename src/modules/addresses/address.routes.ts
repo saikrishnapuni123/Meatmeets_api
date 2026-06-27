@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { authenticate } from '../../middleware/authenticate';
+import { addressController } from './address.controller';
+const router = Router();
+router.use(authenticate);
+router.get('/', addressController.list);
+router.post('/', addressController.create);
+router.get('/:id', addressController.get);
+router.put('/:id', addressController.update);
+router.delete('/:id', addressController.remove);
+router.patch('/:id/set-default', addressController.setDefault);
+export default router;
